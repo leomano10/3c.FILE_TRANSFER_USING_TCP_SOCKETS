@@ -1,148 +1,117 @@
-# EXPERIMENT 3C: CREATION FOR FILE TRANSFER USING TCP SOCKETS
-
-**Name:** MANORAJAPRIYAN.L.E  
-**Register Number:** 212225040227  
-**Department:** B.E. CSE  
-**Year:** II Year  
-**College:** Saveetha Engineering College
-
+# 3c.CREATION FOR FILE TRANSFER USING TCP SOCKETS
 ## AIM
-To write a Python program for creating File Transfer using TCP Sockets.
-
-## ALGORITHM
-1. Import the necessary Python modules.
-2. Create a socket connection using the socket module.
+To write a python program for creating File Transfer using TCP Sockets Links
+## ALGORITHM:
+1. Import the necessary python modules.
+2. Create a socket connection using socket module.
 3. Send the message to write into the file to the client file.
 4. Open the file and then send it to the client in byte format.
-5. In the client side, receive the file from the server and then write the content into it.
-
+5. In the client side receive the file from server and then write the content into it.
 ## PROGRAM
-
-### SERVER PROGRAM
-
-```python
+## Server:
+```
 import socket
-import os
-
-# Create TCP socket
-server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-
-host = '127.0.0.1'
-port = 12345
-
-# Bind and listen
-server.bind((host, port))
+server = socket.socket()
+server.bind(("127.0.0.1", 5555))
 server.listen(1)
-
-print("File Transfer Server is waiting...")
-client, address = server.accept()
-
-print("Connected to:", address)
-
-# Get file name
+print("Server waiting for connection...")
+client, addr = server.accept()
+print("Connected to:", addr)
 filename = input("Enter file name to send: ")
-
-if not os.path.isfile(filename):
-    print("File not found!")
-    client.sendall(b"ERROR")
-else:
-    # Read file
-    with open(filename, 'rb') as file:
-        data = file.read()
-
-    # Send file size first
-    client.sendall(b"OK")
-    client.sendall(len(data).to_bytes(8, byteorder='big'))
-
-    # Send file content
-    client.sendall(data)
-
-    print("File sent successfully!")
-
-# Close connection
+with open(filename, "rb") as file:
+    data = file.read()
+    client.send(data)
+print("File sent successfully")
 client.close()
 server.close()
+
 ```
-
-### CLIENT PROGRAM
-
-```python
+## Client:
+```
 import socket
-
-# Create TCP socket
-client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-
-host = '127.0.0.1'
-port = 12345
-
-# Connect to server
-client.connect((host, port))
-
-print("Connected to File Transfer Server!")
-
-# Function to receive exact number of bytes
-def receive_exact(sock, size):
-    data = b''
-
-    while len(data) < size:
-        packet = sock.recv(size - len(data))
-
-        if not packet:
-            raise ConnectionError("Connection closed unexpectedly")
-
-        data += packet
-
-    return data
-
-# Receive server status
-status = receive_exact(client, 2)
-
-if status == b"OK":
-
-    # Receive file size
-    file_size = int.from_bytes(
-        receive_exact(client, 8),
-        byteorder='big'
-    )
-
-    # Receive file content
-    with open("received_file.txt", "wb") as file:
-        remaining = file_size
-
-        while remaining > 0:
-            chunk = client.recv(min(1024, remaining))
-
-            if not chunk:
-                raise ConnectionError("File transfer interrupted")
-
-            file.write(chunk)
-            remaining -= len(chunk)
-
-    print("File received successfully!")
-    print("Saved as received_file.txt")
-
-else:
-    print("File not found on server!")
-
-# Close connection
+client = socket.socket()
+client.connect(("127.0.0.1", 5555))
+save_name = input("Enter name to save file: ")
+data = client.recv(1000000)
+with open(save_name, "wb") as file:
+    file.write(data)
+print("File received successfully")
 client.close()
+
 ```
+## OUPUT
+## Server Output:
 
-## OUTPUT
-<img width="1917" height="1023" alt="image" src="https://github.com/user-attachments/assets/d338a7b9-26a7-4a8d-a5de-8d12839f5d17" />
-<img width="965" height="362" alt="image" src="https://github.com/user-attachments/assets/5f7ee42b-73cc-4889-b2d9-8524028e6421" />
 
-**Server Output:**
-- File Transfer Server is waiting...
-- Connected to client.
-- Enter file name to send: sample.txt
-- File sent successfully!
 
-**Client Output:**
-- Connected to File Transfer Server!
-- File received successfully!
-- Saved as received_file.txt
+
+
+
+<img width="1920" height="1080" alt="Screenshot 2026-05-20 113916" src="https://github.com/user-attachments/assets/91d39135-29ab-40d9-b79f-d6a7bd6af08a" />
+
+
+
+
+
+
+
+## Sample.txt:
+
+
+
+
+
+
+
+<img width="1920" height="1080" alt="Screenshot 2026-05-20 113942" src="https://github.com/user-attachments/assets/d5cc35dc-634b-407f-8289-d3735f1d7c7d" />
+
+
+
+
+
+
+
+
+## Client Output:
+
+
+
+
+
+
+
+
+<img width="1920" height="1080" alt="Screenshot 2026-05-20 113930" src="https://github.com/user-attachments/assets/30853e31-f3c5-4ca7-a1bb-723a3bcb35db" />
+
+
+
+
+
+
+
+
+
+## Received.txt:
+
+
+
+
+
+
+
+
+
+<img width="1920" height="1080" alt="Screenshot 2026-05-20 113955" src="https://github.com/user-attachments/assets/1712a4e0-8bbc-4411-9809-f4bc40d5839e" />
+
+
+
+
+
+
+
+
+
 
 ## RESULT
-
-Thus, the Python program for creating File Transfer using TCP Sockets was successfully created and executed.
+Thus, the python program for creating File Transfer using TCP Sockets Links was 
+successfully created and executed.
