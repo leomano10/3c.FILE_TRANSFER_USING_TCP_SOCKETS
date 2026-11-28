@@ -129,6 +129,8 @@ client.close()
 ```
 
 ## OUTPUT
+<img width="1917" height="1023" alt="image" src="https://github.com/user-attachments/assets/d338a7b9-26a7-4a8d-a5de-8d12839f5d17" />
+<img width="965" height="362" alt="image" src="https://github.com/user-attachments/assets/5f7ee42b-73cc-4889-b2d9-8524028e6421" />
 
 **Server Output:**
 - File Transfer Server is waiting...
